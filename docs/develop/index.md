@@ -96,10 +96,10 @@ def process_text(request: ToolRequest) -> ToolResponse:
         # Input validation (beyond schema)
         if not request.text.strip():
             raise ValueError("Text cannot be empty")
-        
+
         # Business logic
         result = perform_processing(request.text, request.options)
-        
+
         # Return structured response
         return ToolResponse(
             result=result,
@@ -205,11 +205,11 @@ class ServerConfig(BaseSettings):
     server_port: int = 8000
     log_level: str = "INFO"
     debug_mode: bool = False
-    
+
     # External service configuration
     api_key: str = Field(..., description="Required API key")
     api_base_url: str = "https://api.example.com"
-    
+
     class Config:
         env_prefix = "MCP_"  # Environment variable prefix
 ```
@@ -251,7 +251,7 @@ class MCPError(Exception):
 ### Resilience Patterns
 
 - **Circuit breakers**: Protect against cascading failures
-- **Retry with backoff**: Handle transient failures gracefully  
+- **Retry with backoff**: Handle transient failures gracefully
 - **Timeout management**: Set appropriate timeouts for all operations
 - **Bulkhead isolation**: Isolate failure domains to prevent total outages
 
@@ -268,26 +268,26 @@ logger = structlog.get_logger()
 async def instrumented_tool(text: str) -> str:
     """Tool with comprehensive instrumentation"""
     correlation_id = generate_correlation_id()
-    
+
     await logger.info(
         "Tool execution started",
         tool_name="instrumented_tool",
         correlation_id=correlation_id,
         input_length=len(text)
     )
-    
+
     try:
         result = await process_with_timeout(text)
-        
+
         await logger.info(
             "Tool execution completed",
             correlation_id=correlation_id,
             success=True,
             output_length=len(result)
         )
-        
+
         return result
-        
+
     except Exception as e:
         await logger.error(
             "Tool execution failed",
@@ -318,9 +318,9 @@ async def health_check():
         "database": await check_database_health(),
         "external_api": await check_api_health(),
     }
-    
+
     status = "healthy" if all(v == "healthy" for v in checks.values()) else "degraded"
-    
+
     return {"status": status, "checks": checks}
 ```
 
@@ -338,13 +338,13 @@ def require_scope(required_scope: str):
         async def wrapper(*args, **kwargs):
             # Extract user context from request
             user_scopes = get_user_scopes_from_context()
-            
+
             if required_scope not in user_scopes:
                 raise MCPError(
                     f"Insufficient permissions: {required_scope} required",
                     ErrorCategory.CLIENT_ERROR
                 )
-            
+
             return await func(*args, **kwargs)
         return wrapper
     return decorator
@@ -386,10 +386,10 @@ async def get_server_config() -> str:
 async def async_operation(params: dict) -> dict:
     """Handle long-running operations with progress tracking"""
     operation_id = generate_operation_id()
-    
+
     # Start async task
     asyncio.create_task(perform_long_operation(operation_id, params))
-    
+
     return {
         "operation_id": operation_id,
         "status": "started",
@@ -420,7 +420,7 @@ venv:           # Create virtual environment
 install:        # Install dependencies
 activate:       # Show activation command
 
-# Development workflow  
+# Development workflow
 serve:          # Run server locally
 test:           # Run all tests
 lint:           # Run linters and formatters
@@ -472,26 +472,31 @@ CMD ["python", "-m", "src.mcp_server_name.main"]
 
 ### Production Readiness Checklist
 
-✅ **Configuration**: Environment-driven, no hardcoded values  
-✅ **Security**: Authentication, authorization, input validation implemented  
-✅ **Observability**: Logging, metrics, health checks configured  
-✅ **Error handling**: Comprehensive error handling with proper categorization  
-✅ **Testing**: Unit, integration, and contract tests passing  
-✅ **Documentation**: API documentation, runbooks, and troubleshooting guides  
-✅ **Performance**: Latency and throughput requirements validated  
-✅ **Resilience**: Circuit breakers, timeouts, and retry logic implemented  
+<div role="list">
+  <div role="listitem">✅ <strong>Configuration</strong>: Environment-driven, no hardcoded values</div>
+  <div role="listitem">✅ <strong>Security</strong>: Authentication, authorization, input validation implemented</div>
+  <div role="listitem">✅ <strong>Observability</strong>: Logging, metrics, health checks configured</div>
+  <div role="listitem">✅ <strong>Error handling</strong>: Comprehensive error handling with proper categorization</div>
+  <div role="listitem">✅ <strong>Testing</strong>: Unit, integration, and contract tests passing</div>
+  <div role="listitem">✅ <strong>Documentation</strong>: API documentation, runbooks, and troubleshooting guides</div>
+  <div role="listitem">✅ <strong>Performance</strong>: Latency and throughput requirements validated</div>
+  <div role="listitem">✅ <strong>Resilience</strong>: Circuit breakers, timeouts, and retry logic implemented</div>
+</div>
+
 
 ## Development Anti-Patterns to Avoid
 
 ### Common Mistakes
 
-❌ **Monolithic servers**: Mixing multiple domains in one server  
-❌ **Hardcoded configuration**: Embedding secrets or config in code  
-❌ **Poor error handling**: Generic errors without context or categorization  
-❌ **Lack of instrumentation**: No logging, metrics, or observability  
-❌ **Synchronous I/O**: Blocking operations in async contexts  
-❌ **Version lock-in**: Tight coupling to specific framework versions  
-❌ **Security afterthoughts**: Adding security as a later concern  
+<div role="list">
+  <div role="listitem">❌ <strong>Monolithic servers</strong>: Mixing multiple domains in one server</div>
+  <div role="listitem">❌ <strong>Hardcoded configuration</strong>: Embedding secrets or config in code</div>
+  <div role="listitem">❌ <strong>Poor error handling</strong>: Generic errors without context or categorization</div>
+  <div role="listitem">❌ <strong>Lack of instrumentation</strong>: No logging, metrics, or observability</div>
+  <div role="listitem">❌ <strong>Synchronous I/O</strong>: Blocking operations in async contexts</div>
+  <div role="listitem">❌ <strong>Version lock-in</strong>: Tight coupling to specific framework versions</div>
+  <div role="listitem">❌ <strong>Security afterthoughts</strong>: Adding security as a later concern</div>
+</div>
 
 ### Technical Debt Prevention
 

@@ -46,6 +46,7 @@ In this guide, "AI tools" are implemented as MCP servers. Treat MCP as the defau
 Use an enterprise MCP Gateway when you need centralized security, control, and scale across many servers and tenants. The gateway becomes the single, policy‑enforced ingress for agent access to organizational capabilities.
 
 **Gateway responsibilities:**
+
 - **Centralized control**: Authentication, authorization, routing, rate limiting, quotas, and service discovery/catalog
 - **Security boundary**: Terminate TLS, enforce mTLS to backends, broker OAuth tokens/scopes, translate permissions per tool
 - **Policy and guardrails**: Apply policy‑as‑code (e.g., OPA) for tool allow/deny, environment gating, approval requirements
@@ -187,25 +188,25 @@ Use an enterprise MCP Gateway when you need centralized security, control, and s
 
 ## Quick Build Checklist
 
-✅ **Purpose and scope**: Single, clearly defined server role and bounded toolset
-✅ **SDK and spec**: Official SDK where possible; document SDK/spec versions
-✅ **Security**: OAuth scopes, least-privilege tools, approvals for high-risk actions, secrets in a manager
-✅ **Validation**: Strong input schemas, output sanitization, error taxonomy and retries with idempotency
-✅ **Operations**: Health/readiness, rate limits, backpressure, circuit breakers, and basic SLOs
-✅ **Observability**: Structured audit logs, metrics (success/latency/errors), tracing/correlation IDs
-✅ **Compatibility**: Versioned tool schemas, deprecation policy, feature detection, contract tests
-✅ **Packaging**: Minimal signed container, non‑root runtime, reproducible builds
-✅ **Docs**: README with capabilities/tags, environment variables, runbooks, and changelog
+- [x] **Purpose and scope**: Single, clearly defined server role and bounded toolset
+- [x] **SDK and spec**: Official SDK where possible; document SDK/spec versions
+- [x] **Security**: OAuth scopes, least-privilege tools, approvals for high-risk actions, secrets in a manager
+- [x] **Validation**: Strong input schemas, output sanitization, error taxonomy and retries with idempotency
+- [x] **Operations**: Health/readiness, rate limits, backpressure, circuit breakers, and basic SLOs
+- [x] **Observability**: Structured audit logs, metrics (success/latency/errors), tracing/correlation IDs
+- [x] **Compatibility**: Versioned tool schemas, deprecation policy, feature detection, contract tests
+- [x] **Packaging**: Minimal signed container, non‑root runtime, reproducible builds
+- [x] **Docs**: README with capabilities/tags, environment variables, runbooks, and changelog
 
 ## Production Readiness Checklist
 
-✅ **Identity and authorization** implemented with least privilege and approvals for high-risk tools
-✅ **Input validation, output sanitization, and policy guardrails** in place
-✅ **Audit logging, metrics, and alerts** wired into enterprise observability
-✅ **Rate limits, backpressure, health checks, and circuit breakers** configured
-✅ **Secrets in a managed store**; containers minimal, signed, and non-root
-✅ **Versioned APIs and tools** with clear deprecation paths and compatibility tests
-✅ **Documented SLOs, runbooks, incident response, and rollback procedures**
+- [x] **Identity and authorization** implemented with least privilege and approvals for high-risk tools
+- [x] **Input validation, output sanitization, and policy guardrails** in place
+- [x] **Audit logging, metrics, and alerts** wired into enterprise observability
+- [x] **Rate limits, backpressure, health checks, and circuit breakers** configured
+- [x] **Secrets in a managed store**; containers minimal, signed, and non-root
+- [x] **Versioned APIs and tools** with clear deprecation paths and compatibility tests
+- [x] **Documented SLOs, runbooks, incident response, and rollback procedures**
 
 ## Enterprise Adoption Patterns
 
