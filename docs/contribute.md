@@ -10,18 +10,30 @@ Thank you for your interest in contributing to the MCP Best Practices Guide! Thi
 - Python 3.8+ installed
 - Git configured for your GitHub account
 - Basic familiarity with Markdown and MkDocs
+- [Pandoc](https://pandoc.org/installing.html) available in your `$PATH` (`brew install pandoc` on macOS, `apt install pandoc` on Debian/Ubuntu, `dnf install pandoc` on Fedora)
 
 ### Setting Up Your Development Environment
 
 1. **Fork the repository** on GitHub
 2. **Clone your fork locally:**
-   
+   ```bash
+   git clone git@github.com:<your-github-username>/mcp-best-practice.git
+   cd mcp-best-practice
+   git remote add upstream git@github.com:mcp-best-practice/mcp-best-practice.git
+   ```
 
 3. **Set up the development environment:**
-   
+   ```bash
+   make venv
+   make activate
+   ```
+    - Use `make venv-update` to refresh an existing environment.
+    - Run `make help` anytime to list all available tasks.
 
 4. **Start the local development server:**
-   
+   ```bash
+   make serve
+   ```
    This will serve the documentation at http://127.0.0.1:8003/
 
 ## How to Contribute
@@ -29,17 +41,22 @@ Thank you for your interest in contributing to the MCP Best Practices Guide! Thi
 ### Workflow Overview
 
 1. **Assign work to yourself** using a GitHub issue
-   - Browse [open issues](https://github.com/mcp-best-practice/mcp-best-practice/issues)
-   - Comment on an issue to indicate you're working on it
-   - Create a new issue if your contribution doesn't have one
+    - Browse [open issues](https://github.com/mcp-best-practice/mcp-best-practice/issues)
+    - Comment on an issue to indicate you're working on it
+    - Create a new issue if your contribution doesn't have one
 
 2. **Create a branch** for your changes:
-   
+   ```bash
+   git checkout -b <feature-topic>
+   ```
 
 3. **Make your changes** following the guidelines below
 
 4. **Test locally** using the Makefile:
-   
+    - `make serve` for iterative previewing
+    - `make build` to ensure the static build succeeds
+        - Requires Pandoc
+    - `make clean` before re-running `make build` if you encounter stale artifacts
 
 5. **Submit a pull request** when ready
 
@@ -93,6 +110,17 @@ Mark your pages clearly with status indicators:
 
 ### Local Development
 
+1. Activate your virtual environment:
+   ```bash
+   make activate
+   ```
+2. Start the hot-reloading docs server:
+   ```bash
+   make serve
+   ```
+3. Watch terminal output for broken links, build warnings, or Markdown errors.
+4. Run `make build` periodically to catch Pandoc-related issues early, especially if you modified navigation or MkDocs config.
+
 ### Available Make Targets
 - `make venv` - Create/recreate virtual environment
 - `make venv-update` - Update existing virtual environment
@@ -107,15 +135,15 @@ Mark your pages clearly with status indicators:
 
 1. **Create a descriptive PR title** that summarizes your changes
 2. **Fill out the PR description** with:
-   - Summary of changes
-   - Related issue numbers
-   - Any special testing instructions
+    - Summary of changes
+    - Related issue numbers
+    - Any special testing instructions
 
 3. **Ensure your PR:**
-   - Builds successfully locally
-   - Follows the contribution guidelines
-   - Includes appropriate documentation updates
-   - Has been tested with `make serve`
+    - Builds successfully locally
+    - Follows the contribution guidelines
+    - Includes appropriate documentation updates
+    - Has been tested with `make serve` (and `make build` if you touched navigation or MkDocs configuration)
 
 ### Review Process
 - All pull requests require review from maintainers
